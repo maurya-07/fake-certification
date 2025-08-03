@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    user-select: none;
+}
+
+body {
+    padding: 1rem;
+    text-align: center;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar { display: none; }
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 1rem;
+    width: 100%;
+    height: 4rem;
+    background-color: #000;
+    pointer-events: none;
+    z-index: 999;
+    
+    img { height: 3.2rem; }
+
+    .logo {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #fff;
+    }
+}
+
+.page {
+    margin-top: 4rem;
+
+    .template-container {
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+
+        .template {
+            position: relative;
+            display: grid;
+            place-items: center;
+            padding: .8rem;
+            border-radius: .5rem;
+            border: .125rem solid transparent;
+            background-color: #d3cece;
+            cursor: pointer;
+            
+            &:hover { border: .125rem solid #0000ff; }
+
+            .load {
+                position: absolute;
+                z-index: 1;
+            }
+
+            img {
+                width: 16rem;
+                z-index: 2;
+            }
+            
+            p {
+                margin-top: .5rem;
+                font-size: 1.2rem;
+            }
+        }
+    
+    }
+    
+    .editor-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.25rem;
+
+        .frame {
+            display: grid;
+
+            .back-btn {
+                padding: .5rem;
+                width: 5rem;
+                font-size: 1rem;
+                border-radius: .6rem;
+                border: .15rem solid #0c6dff;
+                background: none;
+                transition: .2s;
+                cursor: pointer;
+
+                &:hover { background-color: #83b4fd83; }
+            }
+
+            #certificateCanvas {
+                margin-top: 1.25rem;
+                max-width: 100%;
+                border: .125rem solid black;
+            }
+        }
+
+        .name-input {
+            padding: .75rem;
+            font-size: 1rem;
+            width: 100%;
+            border-radius: .3125rem;
+            border: .125rem solid #000;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: .625rem;
+
+            h2 { margin-bottom: 1rem; }
+
+            button {
+                width: 100%;
+                padding: .8rem;
+                font-size: 1rem;
+                font-weight: bold;
+                border: none;
+                border-radius: .3125rem;
+                background: #d1d0d0;
+                cursor: pointer;
+                transition: .2s;
+
+                &:hover { opacity: .6; }
+            }
+
+            #increase { background: #75ca89; }
+
+            #decrease { background: #e05f6c; }
+
+            #download { 
+                color: #fff;
+                background: #0264f7; 
+            }
+        }
+    }
+}
+
+@media (max-width: 992px) {
+    .page .editor-container {
+        display: grid;
+
+        button { width: 80%; }
+    }
+}
+
+@media (max-width: 565px) {
+    .template-container img {
+        width: 100% !important;
+    }
+}

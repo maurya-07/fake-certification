@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor</title>
+
+    <!--=============== ⁡⁣⁢⁣Favicon for All Browsers⁡⁡ ===============-->
+    <link rel="icon" href="./icon/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./icon/logo192.png" sizes="192x192" type="image/png">
+
+    <!--=============== ⁡⁣⁢⁣FONT AWESOME⁡ ===============-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!--=============== ⁡⁣⁡⁣⁢⁣CSS⁡⁡ ===============-->
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <nav>
+        <img src="./icon/logo192.png" alt="logo">
+        <div class="logo">Certificate Editor</div>
+    </nav>
+    
+    <!-- Certificate Editor Page -->
+    <div id="certificateEditor" class="page">
+        <div class="editor-container">
+
+            <div class="frame">
+                <button onclick="goBack()" class="back-btn">
+                    <i class="fa-solid fa-left-long"></i> Back 
+                </button>
+
+                <canvas id="certificateCanvas" width="700" height="500"></canvas>
+            </div>
+
+            <div class="controls">
+
+                <input type="text" id="nameInput" class="name-input" placeholder="Enter your name">
+
+                <!-- Move Controls -->
+                <button onclick="moveTextBy(0, -10)">
+                    <i class="fa-solid fa-up-long"></i>
+                    Move Up
+                </button>
+
+                <button onclick="moveTextBy(0, 10)">
+                    <i class="fa-solid fa-down-long"></i>
+                    Move Down
+                </button>
+
+                <button onclick="moveTextBy(-10, 0)">
+                    <i class="fa-solid fa-left-long"></i>
+                    Move Left
+                </button>
+
+                <button onclick="moveTextBy(10, 0)">
+                    <i class="fa-solid fa-right-long"></i>
+                    Move Right
+                </button>
+
+                <!-- Position Adjustment Sliders -->
+                <label>Adjust X Position:</label>
+                <input type="range" id="xRange" min="0" max="700" step="0.5">
+
+                <label>Adjust Y Position:</label>
+                <input type="range" id="yRange" min="0" max="500" step="0.5">
+
+                <!-- Color Picker for Name -->
+                <div>
+                    <label>Color Picker:</label>
+                    <input type="color" id="colorPicker" value="#333333">
+                </div>
+
+                <!-- Functions -->
+                <button onclick="increaseFont()" id="increase">
+                    <i class="fa-solid fa-plus"></i>
+                    Increase Size
+                </button>
+
+                <button onclick="decreaseFont()" id="decrease">
+                    <i class="fa-solid fa-minus"></i>
+                    Decrease Size
+                </button>
+
+                <button onclick="downloadCertificate()" id="download">
+                    <i class="fa-solid fa-download"></i> 
+                    Download
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
